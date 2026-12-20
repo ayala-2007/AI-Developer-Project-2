@@ -1,0 +1,3652 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T21:39:17+02:00",
+  "sources": [
+    {
+      "tool": "claude_code",
+      "files": [
+        {
+          "path": ".claude/docs/changelog.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:2f408964e2b9edf9aad2b1d3f7f9a4f5b6faeed2cb29370567ecf118bdbde6f7"
+        },
+        {
+          "path": ".claude/docs/decisions.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:33225859222b818b0ce5cde8bd58cd88aa202291a1119328b1d9c863e4d4702f"
+        },
+        {
+          "path": ".claude/docs/plan.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:1c0e848ec735d096e4a14e4fe24420557f631e3fbc8125dffccd03804fe56734"
+        },
+        {
+          "path": ".claude/docs/rules.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:65231365199e0f0fe3f15e4cefaf094079307fa89fb189dcd6beb4b183e6377a"
+        },
+        {
+          "path": ".claude/docs/spec.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:bec78d87ce2a9ae6f75303165cdf64495ebbbe12a6f1cfee85cf02c61b563b2c"
+        },
+        {
+          "path": ".claude/docs/warnings.md",
+          "last_modified": "2026-12-20T20:20:46+02:00",
+          "hash": "sha256:7aa95b98e4605bb624033f0afde5f42e912d7440e79de6b267f4a36ee46c4358"
+        }
+      ]
+    },
+    {
+      "tool": "grok",
+      "files": [
+        {
+          "path": ".grok/docs/changelog.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:a29babcd5ce664d912f79736aca5e5ee9ff939922032ce4d46a7fa1738c4eae1"
+        },
+        {
+          "path": ".grok/docs/decisions.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:00360d092cd2653caae80f2720150f25473cb84d2dd35af2322334d32bf0f286"
+        },
+        {
+          "path": ".grok/docs/plan.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:f0b7ec03fe19c6e73a2c9daa048bfb3112ab09be9a97a947e7e04c4fd2c2a965"
+        },
+        {
+          "path": ".grok/docs/rules.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:e924530690ac2868315a81d6a65a1498d2fd4c63d5a4d4bbe5d05ee6a7a3c168"
+        },
+        {
+          "path": ".grok/docs/spec.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:f8ce634bd625c61368b59880b5b6a84672eb7e7820cb7a924f8be2d381a10d96"
+        },
+        {
+          "path": ".grok/docs/warnings.md",
+          "last_modified": "2026-12-20T21:00:36+02:00",
+          "hash": "sha256:d6895ec9712c51244654c7363a51d950844ed3ea7b8691ad26ec52615f8d8355"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "decisions": [
+      {
+        "id": "dec-001",
+        "type": "decisions",
+        "title": "קובץ HTML יחיד ללא framework",
+        "summary": "כל ה-HTML, ה-CSS וה-JavaScript נמצאים ב-`index.html`, בלי ספריות ובלי build. הנימוק הוא שהדף רץ מיד בכל דפדפן, בלי התקנה.",
+        "tags": [
+          "html",
+          "frontend",
+          "deployment"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: קובץ HTML יחיד ללא framework",
+          "line_range": [
+            7,
+            12
+          ]
+        }
+      },
+      {
+        "id": "dec-002",
+        "type": "decisions",
+        "title": "שמירה ב-localStorage ולא ב-DB",
+        "summary": "השירים נשמרים ב-`localStorage` של הדפדפן. הנימוק הוא שאין צורך בשרת או בחשבון משתמש, אך החיסרון הוא שהשירים אינם עוברים בין מכשירים.",
+        "tags": [
+          "storage",
+          "localStorage",
+          "data"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: שמירה ב-localStorage ולא ב-DB",
+          "line_range": [
+            14,
+            19
+          ]
+        }
+      },
+      {
+        "id": "dec-003",
+        "type": "decisions",
+        "title": "יצירת צליל עם Web Audio API",
+        "summary": "הצליל נוצר בפונקציה `tone` עם גל מסוג `triangle`, ולא מקובצי שמע. הנימוק הוא שאין קבצים לטעון, ואפשר לקבוע גובה ואורך לכל צליל.",
+        "tags": [
+          "audio",
+          "web-audio-api",
+          "sound"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: יצירת צליל עם Web Audio API",
+          "line_range": [
+            21,
+            26
+          ]
+        }
+      },
+      {
+        "id": "dec-004",
+        "type": "decisions",
+        "title": "זיהוי מקשים לפי מיקום פיזי",
+        "summary": "הקוד קורא את `event.code` ולא את `event.key`. הנימוק הוא שהנגינה עובדת גם כשהמקלדת מוגדרת בעברית.",
+        "tags": [
+          "keyboard",
+          "input",
+          "rtl"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: זיהוי מקשים לפי מיקום פיזי",
+          "line_range": [
+            28,
+            33
+          ]
+        }
+      },
+      {
+        "id": "dec-005",
+        "type": "decisions",
+        "title": "אותיות אנגליות בקוד ועבריות במסך",
+        "summary": "כל קליד מזוהה בקוד באות אנגלית. `norm` ממירה מעברית לאנגלית, ו-`toHeb` ממירה בחזרה. הנימוק הוא שהאות האנגלית תואמת את שם המקש הפיזי, והמשתמשת רואה עברית.",
+        "tags": [
+          "keyboard",
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: אותיות אנגליות בקוד ועבריות במסך",
+          "line_range": [
+            35,
+            40
+          ]
+        }
+      },
+      {
+        "id": "dec-006",
+        "type": "decisions",
+        "title": "שירים מובנים לפני פנייה ל-AI",
+        "summary": "`ask2` מחפשת קודם ב-`LIB`, ורק אם לא נמצא שיר היא מפעילה את `ask`. הנימוק הוא שהשירים המובנים מוצגים מיד, וזמינים גם כשאין AI.",
+        "tags": [
+          "ai",
+          "songs",
+          "fallback"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: שירים מובנים לפני פנייה ל-AI",
+          "line_range": [
+            42,
+            47
+          ]
+        }
+      },
+      {
+        "id": "dec-007",
+        "type": "decisions",
+        "title": "אוקטבה לפי התו הקודם כברירת מחדל",
+        "summary": "`conv2` בוחרת את האוקטבה הקרובה ביותר לתו הקודם. חצים כופים כיוון, ומצב שני משתמש תמיד באוקטבה האמצעית. הנימוק הוא שזו הצורה המקובלת בשירים שמעתיקים.",
+        "tags": [
+          "octave",
+          "music",
+          "notation"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: אוקטבה לפי התו הקודם כברירת מחדל",
+          "line_range": [
+            49,
+            54
+          ]
+        }
+      },
+      {
+        "id": "dec-008",
+        "type": "decisions",
+        "title": "הסרת הממיר הישן convert",
+        "summary": "הפונקציה `convert` נמחקה, ו-`conv2` היא הממיר היחיד. הנימוק הוא ש-`convert` לא נקראה משום מקום בקוד.",
+        "tags": [
+          "refactoring",
+          "code",
+          "cleanup"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: הסרת הממיר הישן convert",
+          "line_range": [
+            56,
+            61
+          ]
+        }
+      },
+      {
+        "id": "dec-009",
+        "type": "decisions",
+        "title": "התעלמות ממקשים ללא צליל",
+        "summary": "בתיבת הנגן, מקש אות שאין לו צליל אינו נכתב. הנימוק הוא שקודם לכן מקש כמו פ הכניס אות אנגלית לרצף.",
+        "tags": [
+          "keyboard",
+          "input",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: התעלמות ממקשים ללא צליל",
+          "line_range": [
+            63,
+            68
+          ]
+        }
+      },
+      {
+        "id": "dec-010",
+        "type": "decisions",
+        "title": "הודעה ברורה כשהבוט אינו זמין",
+        "summary": "`ask` בודקת אם האובייקט `claude` קיים לפני השימוש בו. הנימוק הוא שבהרצה מקומית האובייקט אינו קיים, והמשתמשת קיבלה הודעת שגיאה טכנית.",
+        "tags": [
+          "ai",
+          "error-handling",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/decisions.md",
+          "anchor": "החלטה: הודעה ברורה כשהבוט אינו זמין",
+          "line_range": [
+            70,
+            75
+          ]
+        }
+      },
+      {
+        "id": "dec-011",
+        "type": "decisions",
+        "title": "קובץ HTML יחיד בלי תהליך בנייה",
+        "summary": "כל הממשק, העיצוב והלוגיקה נמצאים ב־`keyboard-piano.html`. אין `package.json`, אין bundler, ואין קבצי משנה. הדף נפתח ישירות בדפדפן.",
+        "tags": [
+          "html",
+          "build"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "קובץ HTML יחיד בלי תהליך בנייה",
+          "line_range": [
+            7,
+            11
+          ]
+        }
+      },
+      {
+        "id": "dec-012",
+        "type": "decisions",
+        "title": "JavaScript וניל בלי framework",
+        "summary": "הסקריפט כתוב ב־JavaScript רגיל בתוך IIFE. אין React, Vue, או ספריית UI. הממשק קטן ומורכב מכרטיסים, כפתורים ושדות קלט.",
+        "tags": [
+          "javascript",
+          "framework"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "JavaScript וניל בלי framework",
+          "line_range": [
+            13,
+            17
+          ]
+        }
+      },
+      {
+        "id": "dec-013",
+        "type": "decisions",
+        "title": "ממשק בעברית ובכיוון RTL",
+        "summary": "תגית השורש היא `lang=\"he\" dir=\"rtl\"`. כל הטקסטים הגלויים בעברית, כולל כפתורים, placeholder והודעות שגיאה. פניות למשתמשת בלשון נקבה (`נגני`, `שמרי`, `כתבי`).",
+        "tags": [
+          "ui",
+          "rtl",
+          "i18n"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "ממשק בעברית ובכיוון RTL",
+          "line_range": [
+            19,
+            23
+          ]
+        }
+      },
+      {
+        "id": "dec-014",
+        "type": "decisions",
+        "title": "מקלדת הפסנתר נשארת LTR בתוך דף RTL",
+        "summary": "העטיפה `.kbwrap` מוגדרת `direction: ltr`, כדי שהקלידים יופיעו משמאל לימין כמו בפסנתר, גם כששאר הדף מימין לשמאל.",
+        "tags": [
+          "ui",
+          "rtl",
+          "piano"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "מקלדת הפסנתר נשארת LTR בתוך דף RTL",
+          "line_range": [
+            25,
+            29
+          ]
+        }
+      },
+      {
+        "id": "dec-015",
+        "type": "decisions",
+        "title": "מיפוי אותיות עבריות למקשים פיזיים של פריסת אנגלית",
+        "summary": "כל צליל מיוצג באות עברית שמתאימה לאותו מקש פיזי בפריסה האנגלית (`ש` = מקש A = דו אמצעי). המילון `H2L` ממיר עברית לאנגלית לפני הנגינה. כך אפשר לכתוב שיר באותיות עבריות, ולנגן גם כשהמקלדת במצב עברית.",
+        "tags": [
+          "keyboard",
+          "mapping",
+          "i18n"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "מיפוי אותיות עבריות למקשים פיזיים של פריסת אנגלית",
+          "line_range": [
+            31,
+            35
+          ]
+        }
+      },
+      {
+        "id": "dec-016",
+        "type": "decisions",
+        "title": "זיהוי מקלדת לפי `KeyboardEvent.code`",
+        "summary": "מאזין ה־`keydown` בודק `e.code` (`KeyA`, `Minus`, `Comma`) ולא את `e.key`. ההערה בקוד: \"real keyboard (by physical key, so Hebrew layout works too)\".",
+        "tags": [
+          "keyboard",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "זיהוי מקלדת לפי `KeyboardEvent.code`",
+          "line_range": [
+            37,
+            41
+          ]
+        }
+      },
+      {
+        "id": "dec-017",
+        "type": "decisions",
+        "title": "Web Audio API במקום קבצי שמע",
+        "summary": "הצלילים נוצרים בדפדפן עם `OscillatorNode` מסוג `triangle` ו־`GainNode`. אין קבצי mp3 או wav. התדר מחושב מ־MIDI לפי `440 * 2^((m-69)/12)`.",
+        "tags": [
+          "audio",
+          "webaudio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "Web Audio API במקום קבצי שמע",
+          "line_range": [
+            43,
+            47
+          ]
+        }
+      },
+      {
+        "id": "dec-018",
+        "type": "decisions",
+        "title": "טווח מקלדת מוגבל: C3 עד D5 עם דיאזים באמצע בלבד",
+        "summary": "מערך `W` מגדיר 16 קלידים לבנים מ־MIDI 48 עד 74. מערך `BL` מגדיר חמישה קלידים שחורים רק באוקטבה האמצעית (C#4 עד A#4). הממיר והנגן יכולים להשמיע רק תווים שקיימים במיפוי הזה.",
+        "tags": [
+          "piano",
+          "range"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "טווח מקלדת מוגבל: C3 עד D5 עם דיאזים באמצע בלבד",
+          "line_range": [
+            49,
+            53
+          ]
+        }
+      },
+      {
+        "id": "dec-019",
+        "type": "decisions",
+        "title": "סימון משך במקפים, שקט בפסיק, והפסקה קצרה ברווח",
+        "summary": "`play` סופר מקפים רצופים אחרי אות ומאריך את הצליל. פסיק מוסיף פעימה של שקט. רווח או ירידת שורה מוסיפים `beat * 0.2`. זה הסימון שמופיע גם במילון וגם ב־`PROMPT` של הבוט.",
+        "tags": [
+          "notation",
+          "playback"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "סימון משך במקפים, שקט בפסיק, והפסקה קצרה ברווח",
+          "line_range": [
+            55,
+            59
+          ]
+        }
+      },
+      {
+        "id": "dec-020",
+        "type": "decisions",
+        "title": "שני מצבי המרה: יחסי לפי התו הקודם, או אוקטבה אמצעית קבועה",
+        "summary": "`#convMode` מציע `rel` ו־`abs`. במצב `rel`, `conv2` בוחר את הגובה הקרוב ביותר לתו הקודם באותו pitch class, עם תמיכה בחצים `↑` `↓`. במצב `abs` התו ממוקם באוקטבה 4 אלא אם כתוב מספר.",
+        "tags": [
+          "conversion",
+          "octave"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "שני מצבי המרה: יחסי לפי התו הקודם, או אוקטבה אמצעית קבועה",
+          "line_range": [
+            61,
+            65
+          ]
+        }
+      },
+      {
+        "id": "dec-021",
+        "type": "decisions",
+        "title": "שמירת שירים ב־localStorage ולא בשרת",
+        "summary": "אין backend. השירים נשמרים במפתח `kbp_songs` כ־JSON של `{name, notes}`. קריאה וכתיבה עטופות ב־`try/catch`, ואם הפענוח נכשל המערך מתחיל ריק.",
+        "tags": [
+          "storage",
+          "localstorage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "שמירת שירים ב־localStorage ולא בשרת",
+          "line_range": [
+            67,
+            71
+          ]
+        }
+      },
+      {
+        "id": "dec-022",
+        "type": "decisions",
+        "title": "בוט שירים דרך `claude.use(\"sample\")` עם ספרייה מקומית כגיבוי",
+        "summary": "`ask` קורא ל־`claude.use(\"sample\")`. אם ה־API אינו זמין, מוצגת הודעה שמפנה ל־`LIB`. `ask2` בודק קודם התאמה ל־`LIB` לפי שם מדויק או תת־מחרוזת, ורק אחר כך פונה לבוט. שלושת השירים המוכנים עובדים בלי רשת.",
+        "tags": [
+          "bot",
+          "api",
+          "fallback"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "בוט שירים דרך `claude.use(\"sample\")` עם ספרייה מקומית כגיבוי",
+          "line_range": [
+            73,
+            77
+          ]
+        }
+      },
+      {
+        "id": "dec-023",
+        "type": "decisions",
+        "title": "סינון פלט הבוט לאותיות עבריות ולסימני הקצב בלבד",
+        "summary": "הקוד מסיר תווים שאינם בטווח \\u05D0-\\u05EA, פסיק, מקף ורווח. אם נשאר פחות משלוש אותיות, או שהבוט החזיר '?', מוצגת הודעת כישלון במקום לנגן פלט לא תקין.",
+        "tags": [
+          "bot",
+          "filtering",
+          "rtl"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "סינון פלט הבוט לאותיות עבריות ולסימני הקצב בלבד",
+          "line_range": [
+            79,
+            83
+          ]
+        }
+      },
+      {
+        "id": "dec-024",
+        "type": "decisions",
+        "title": "ערכת צבעים עם מצב כהה לפי העדפת המערכת",
+        "summary": "הצבעים מוגדרים כמשתני CSS ב־`:root`. בלוק `@media (prefers-color-scheme: dark)` מחליף אותם כשאין `data-theme=\"light\"`. אין כפתור החלפת ערכה בממשק.",
+        "tags": [
+          "ui",
+          "theme",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "ערכת צבעים עם מצב כהה לפי העדפת המערכת",
+          "line_range": [
+            85,
+            89
+          ]
+        }
+      },
+      {
+        "id": "dec-025",
+        "type": "decisions",
+        "title": "גופן מערכת בלי טעינת גופנים חיצוניים",
+        "summary": "`font-family` הוא `system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif`. לשדות קוד ואותיות: `ui-monospace, Menlo, Consolas, monospace`. אין קישור ל־Google Fonts או לקובץ גופן מקומי.",
+        "tags": [
+          "ui",
+          "fonts",
+          "performance"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/decisions.md",
+          "anchor": "גופן מערכת בלי טעינת גופנים חיצוניים",
+          "line_range": [
+            91,
+            95
+          ]
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-001",
+        "type": "rules",
+        "title": "שפה ו-RTL - ממשק בעברית",
+        "summary": "הממשק בעברית בלבד, ואין תרגום לשפות נוספות.",
+        "tags": [
+          "rtl",
+          "i18n",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שפה ו-RTL",
+          "line_range": [
+            9,
+            9
+          ]
+        }
+      },
+      {
+        "id": "rule-002",
+        "type": "rules",
+        "title": "שפה ו-RTL - כיוון הדף",
+        "summary": "הדף כולו RTL, באמצעות `dir=\"rtl\"` על תגית `html`.",
+        "tags": [
+          "rtl",
+          "html"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שפה ו-RTL",
+          "line_range": [
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "id": "rule-003",
+        "type": "rules",
+        "title": "שפה ו-RTL - חריג לקלידי הפסנתר",
+        "summary": "קלידי הפסנתר מוצגים LTR במחלקה `kbwrap`, כך שהצלילים הנמוכים משמאל.",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שפה ו-RTL",
+          "line_range": [
+            11,
+            11
+          ]
+        }
+      },
+      {
+        "id": "rule-004",
+        "type": "rules",
+        "title": "שפה ו-RTL - רצפי אותיות",
+        "summary": "רצפי אותיות מוצגים במחלקה `letters` עם `unicode-bidi: isolate`, כדי לשמור על סדר המקפים והפסיקים.",
+        "tags": [
+          "rtl",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שפה ו-RTL",
+          "line_range": [
+            12,
+            12
+          ]
+        }
+      },
+      {
+        "id": "rule-005",
+        "type": "rules",
+        "title": "שפה ו-RTL - פנייה למשתמשת",
+        "summary": "הפנייה למשתמשת היא בלשון נקבה: \"נגני\", \"עצרי\", \"שמרי שיר\".",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שפה ו-RTL",
+          "line_range": [
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "id": "rule-006",
+        "type": "rules",
+        "title": "עיצוב וצבעים - צבע ראשי",
+        "summary": "הצבע העיקרי של המערכת הוא סגול: `#7c4dff` במצב בהיר ו-`#a98bff` במצב כהה.",
+        "tags": [
+          "ui",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            17,
+            17
+          ]
+        }
+      },
+      {
+        "id": "rule-007",
+        "type": "rules",
+        "title": "עיצוב וצבעים - משתני CSS",
+        "summary": "הצבעים הראשיים מוגדרים כמשתני CSS ב-`:root`, למשל `--accent`, `--bg` ו-`--line`.",
+        "tags": [
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            18,
+            18
+          ]
+        }
+      },
+      {
+        "id": "rule-008",
+        "type": "rules",
+        "title": "עיצוב וצבעים - מצב כהה",
+        "summary": "מצב כהה מופעל לפי הגדרות המכשיר, דרך `prefers-color-scheme`.",
+        "tags": [
+          "ui",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            19,
+            19
+          ]
+        }
+      },
+      {
+        "id": "rule-009",
+        "type": "rules",
+        "title": "עיצוב וצבעים - קליד לחוץ",
+        "summary": "קליד לחוץ נצבע בכתום `#ffb74d`.",
+        "tags": [
+          "ui",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            20,
+            20
+          ]
+        }
+      },
+      {
+        "id": "rule-010",
+        "type": "rules",
+        "title": "עיצוב וצבעים - אזורי מסך",
+        "summary": "כל אזור במסך הוא `section` עם המחלקה `card`.",
+        "tags": [
+          "ui",
+          "html"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            21,
+            21
+          ]
+        }
+      },
+      {
+        "id": "rule-011",
+        "type": "rules",
+        "title": "עיצוב וצבעים - כפתורים",
+        "summary": "כפתור ראשי מופיע בצבע העיקרי, וכפתור משני מקבל את המחלקה `alt`.",
+        "tags": [
+          "ui",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            22,
+            22
+          ]
+        }
+      },
+      {
+        "id": "rule-012",
+        "type": "rules",
+        "title": "עיצוב וצבעים - רוחב תוכן",
+        "summary": "רוחב התוכן המרבי הוא 760px.",
+        "tags": [
+          "ui",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עיצוב וצבעים",
+          "line_range": [
+            23,
+            23
+          ]
+        }
+      },
+      {
+        "id": "rule-013",
+        "type": "rules",
+        "title": "שמות בקוד - פונקציות ומשתנים",
+        "summary": "פונקציות ומשתנים רגילים: camelCase באנגלית, כמו `renderSaved`.",
+        "tags": [
+          "coding"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שמות בקוד",
+          "line_range": [
+            27,
+            27
+          ]
+        }
+      },
+      {
+        "id": "rule-014",
+        "type": "rules",
+        "title": "שמות בקוד - טבלאות קבועות",
+        "summary": "טבלאות קבועות: אותיות גדולות, כמו `MIDI`, `H2L` ו-`LIB`.",
+        "tags": [
+          "coding"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שמות בקוד",
+          "line_range": [
+            28,
+            28
+          ]
+        }
+      },
+      {
+        "id": "rule-015",
+        "type": "rules",
+        "title": "שמות בקוד - מזהי HTML",
+        "summary": "מזהי HTML: camelCase, וכפתורים מסתיימים ב-`Btn`, כמו `playBtn`.",
+        "tags": [
+          "html",
+          "coding"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "שמות בקוד",
+          "line_range": [
+            29,
+            29
+          ]
+        }
+      },
+      {
+        "id": "rule-016",
+        "type": "rules",
+        "title": "סגנון JavaScript - עטיפת קוד",
+        "summary": "כל הקוד עטוף בפונקציה אחת שרצה מיד, ולכן אין משתנים גלובליים.",
+        "tags": [
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "סגנון JavaScript",
+          "line_range": [
+            33,
+            33
+          ]
+        }
+      },
+      {
+        "id": "rule-017",
+        "type": "rules",
+        "title": "סגנון JavaScript - שימוש ב-var",
+        "summary": "הקוד משתמש ב-`var` וב-`function`. החריג היחיד הוא `ask`, שהיא `async`.",
+        "tags": [
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "סגנון JavaScript",
+          "line_range": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "id": "rule-018",
+        "type": "rules",
+        "title": "סגנון JavaScript - ספריות חיצוניות",
+        "summary": "אין ספריות חיצוניות.",
+        "tags": [
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "סגנון JavaScript",
+          "line_range": [
+            35,
+            35
+          ]
+        }
+      },
+      {
+        "id": "rule-019",
+        "type": "rules",
+        "title": "טיפול בשגיאות - תו לא מזוהה",
+        "summary": "תו שלא זוהה בממיר מסומן ב-`?` ומוצג למשתמשת ברשימה, ושאר השיר מומר כרגיל.",
+        "tags": [
+          "errors",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            39,
+            39
+          ]
+        }
+      },
+      {
+        "id": "rule-020",
+        "type": "rules",
+        "title": "טיפול בשגיאות - כישלון בוט שירים",
+        "summary": "כישלון של בוט השירים מציג הודעה עם השירים המובנים הזמינים.",
+        "tags": [
+          "errors",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            40,
+            40
+          ]
+        }
+      },
+      {
+        "id": "rule-021",
+        "type": "rules",
+        "title": "טיפול בשגיאות - localStorage",
+        "summary": "קריאה וכתיבה ל-`localStorage` עטופות ב-`try/catch`. כישלון בשמירה אינו מוצג למשתמשת.",
+        "tags": [
+          "errors",
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            41,
+            41
+          ]
+        }
+      },
+      {
+        "id": "rule-022",
+        "type": "rules",
+        "title": "טיפול בשגיאות - שמירה לא תקינה",
+        "summary": "שמירה בלי שם או בלי תווים פשוט אינה מתבצעת, ללא הודעה.",
+        "tags": [
+          "errors",
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            42,
+            42
+          ]
+        }
+      },
+      {
+        "id": "rule-023",
+        "type": "rules",
+        "title": "אבטחת תוכן - הצגת טקסט",
+        "summary": "טקסט מהמשתמשת או מה-AI מוצג רק דרך `textContent`.",
+        "tags": [
+          "security",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "אבטחת תוכן",
+          "line_range": [
+            46,
+            46
+          ]
+        }
+      },
+      {
+        "id": "rule-024",
+        "type": "rules",
+        "title": "אבטחת תוכן - innerHTML",
+        "summary": "`innerHTML` משמש רק לציור הקלידים, מתוך ערכים קבועים בקוד.",
+        "tags": [
+          "security",
+          "html"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "אבטחת תוכן",
+          "line_range": [
+            47,
+            47
+          ]
+        }
+      },
+      {
+        "id": "rule-025",
+        "type": "rules",
+        "title": "אבטחת תוכן - ניקוי תשובת AI",
+        "summary": "תשובת ה-AI מנוקה לפני הצגה: נשארים רק אותיות עבריות, פסיקים, מקפים ורווחים.",
+        "tags": [
+          "security",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "אבטחת תוכן",
+          "line_range": [
+            48,
+            48
+          ]
+        }
+      },
+      {
+        "id": "rule-026",
+        "type": "rules",
+        "title": "עבודה על הפרויקט - רישום שינויים",
+        "summary": "לרשום כל שינוי משמעותי ב-`changelog.md` עם תאריך.",
+        "tags": [
+          "workflow"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עבודה על הפרויקט",
+          "line_range": [
+            54,
+            54
+          ]
+        }
+      },
+      {
+        "id": "rule-027",
+        "type": "rules",
+        "title": "עבודה על הפרויקט - החלטות",
+        "summary": "להוסיף החלטה חדשה ל-`decisions.md`. החלטה שבוטלה מסומנת \"הוחלפה\" ואינה נמחקת.",
+        "tags": [
+          "workflow"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עבודה על הפרויקט",
+          "line_range": [
+            55,
+            55
+          ]
+        }
+      },
+      {
+        "id": "rule-028",
+        "type": "rules",
+        "title": "עבודה על הפרויקט - בדיקות ידניות",
+        "summary": "לבדוק ידנית נגינה, המרה ושמירה אחרי כל שינוי, כי אין בדיקות אוטומטיות.",
+        "tags": [
+          "workflow",
+          "testing"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/rules.md",
+          "anchor": "עבודה על הפרויקט",
+          "line_range": [
+            56,
+            56
+          ]
+        }
+      },
+      {
+        "id": "rule-029",
+        "type": "rules",
+        "title": "בדיקה ידנית אחרי כל שינוי",
+        "summary": "אין בדיקות אוטומטיות. אחרי שינוי בקוד כדאי לעבור על רשימת פעולות ספציפיות, כולל נגינה, המרה, שמירה, ומצבים שונים.",
+        "tags": [
+          "testing",
+          "workflow"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "בדיקה ידנית אחרי כל שינוי",
+          "line_range": [
+            51,
+            66
+          ]
+        }
+      },
+      {
+        "id": "rule-030",
+        "type": "rules",
+        "title": "לשמור על קובץ יחיד כל עוד אין צורך בפיצול",
+        "summary": "הפרויקט רץ בלי התקנה. פיצול ל־CSS/JS נפרדים או הוספת כלי בנייה ישנו את אופן ההרצה שמתואר ב־`spec.md`.",
+        "tags": [
+          "architecture",
+          "deployment"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "לשמור על קובץ יחיד כל עוד אין צורך בפיצול",
+          "line_range": [
+            70,
+            74
+          ]
+        }
+      },
+      {
+        "id": "rule-031",
+        "type": "rules",
+        "title": "לתעד שינויים ב־`changelog.md`",
+        "summary": "אין git. כל שינוי משמעותי בקוד צריך רשומה חדשה ביומן, עם תאריך, כדי שהיסטוריית הפרויקט לא תישאר רק בתוך הקובץ.",
+        "tags": [
+          "documentation",
+          "workflow"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "לתעד שינויים ב־`changelog.md`",
+          "line_range": [
+            76,
+            80
+          ]
+        }
+      },
+      {
+        "id": "rule-032",
+        "type": "rules",
+        "title": "לא לגעת במיפוי בלי לעבור על `warnings.md`",
+        "summary": "האזורים הרגישים מפורטים ב־`warnings.md`: מיפוי תווים, `e.code`, מיקום קלידים שחורים, `PROMPT`, טווח MIDI, ו־`localStorage`.",
+        "tags": [
+          "mapping",
+          "warnings"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "לא לגעת במיפוי בלי לעבור על `warnings.md`",
+          "line_range": [
+            82,
+            86
+          ]
+        }
+      },
+      {
+        "id": "rule-033",
+        "type": "rules",
+        "title": "קובץ HTML יחיד",
+        "summary": "לשמור את היישום כקובץ HTML יחיד, כל עוד אין צורך אמיתי בפיצול.",
+        "tags": [
+          "structure",
+          "html"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מבנה הקבצים",
+          "line_range": [
+            9,
+            9
+          ]
+        }
+      },
+      {
+        "id": "rule-034",
+        "type": "rules",
+        "title": "CSS בתוך הקובץ",
+        "summary": "CSS נשאר בבלוק `<style>` בתוך הקובץ.",
+        "tags": [
+          "structure",
+          "css"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מבנה הקבצים",
+          "line_range": [
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "id": "rule-035",
+        "type": "rules",
+        "title": "JavaScript ב-IIFE",
+        "summary": "JS נשאר בבלוק `<script>` אחד, עטוף ב־IIFE.",
+        "tags": [
+          "structure",
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מבנה הקבצים",
+          "line_range": [
+            11,
+            11
+          ]
+        }
+      },
+      {
+        "id": "rule-036",
+        "type": "rules",
+        "title": "אין תלויות חיצוניות",
+        "summary": "לא להוסיף תלויות חיצוניות בלי החלטה מפורשת: כרגע אין CDN, אין npm, ואין קבצי מדיה.",
+        "tags": [
+          "dependencies"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מבנה הקבצים",
+          "line_range": [
+            12,
+            12
+          ]
+        }
+      },
+      {
+        "id": "rule-037",
+        "type": "rules",
+        "title": "טקסט בעברית",
+        "summary": "כל טקסט גלוי למשתמשת נכתב בעברית.",
+        "tags": [
+          "language",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שפה וממשק",
+          "line_range": [
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "id": "rule-038",
+        "type": "rules",
+        "title": "פניות בלשון נקבה",
+        "summary": "פניות בממשק בלשון נקבה, כמו בקוד הקיים: `נגני`, `עצרי`, `שמרי`, `נקי`, `כתבי`, `המירי`, `העבירי`.",
+        "tags": [
+          "language",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שפה וממשק",
+          "line_range": [
+            17,
+            17
+          ]
+        }
+      },
+      {
+        "id": "rule-039",
+        "type": "rules",
+        "title": "הודעות שגיאה בעברית",
+        "summary": "הודעות שגיאה והסברים נשארים בעברית.",
+        "tags": [
+          "language",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שפה וממשק",
+          "line_range": [
+            18,
+            18
+          ]
+        }
+      },
+      {
+        "id": "rule-040",
+        "type": "rules",
+        "title": "שמות קוד באנגלית",
+        "summary": "שמות קבצים, מזהי DOM, מפתחות `localStorage` ושמות פונקציות נשארים באנגלית.",
+        "tags": [
+          "naming"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שפה וממשק",
+          "line_range": [
+            19,
+            19
+          ]
+        }
+      },
+      {
+        "id": "rule-041",
+        "type": "rules",
+        "title": "כיווניות RTL",
+        "summary": "לשמור על `<html lang=\"he\" dir=\"rtl\">`.",
+        "tags": [
+          "rtl"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "RTL וכיווניות",
+          "line_range": [
+            23,
+            23
+          ]
+        }
+      },
+      {
+        "id": "rule-042",
+        "type": "rules",
+        "title": "יישור לימין",
+        "summary": "טבלאות, `textarea` של שיר, ובלוק `.letters` מיושרים לימין.",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "RTL וכיווניות",
+          "line_range": [
+            24,
+            24
+          ]
+        }
+      },
+      {
+        "id": "rule-043",
+        "type": "rules",
+        "title": "בידוד כיווניות",
+        "summary": "קטעי קוד ואותיות באנגלית עטופים ב־`unicode-bidi: isolate` (המחלקות `code` ו־`.letters`).",
+        "tags": [
+          "rtl"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "RTL וכיווניות",
+          "line_range": [
+            25,
+            25
+          ]
+        }
+      },
+      {
+        "id": "rule-044",
+        "type": "rules",
+        "title": "מקלדת הפסנתר LTR",
+        "summary": "מקלדת הפסנתר נשארת `direction: ltr` בתוך `.kbwrap`.",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "RTL וכיווניות",
+          "line_range": [
+            26,
+            26
+          ]
+        }
+      },
+      {
+        "id": "rule-045",
+        "type": "rules",
+        "title": "סדר קלידים",
+        "summary": "לא להפוך את סדר הקלידים בגלל RTL.",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "RTL וכיווניות",
+          "line_range": [
+            27,
+            27
+          ]
+        }
+      },
+      {
+        "id": "rule-046",
+        "type": "rules",
+        "title": "צבעים דרך משתנים",
+        "summary": "צבעים רק דרך משתני `:root`: `--bg`, `--card`, `--text`, `--muted`, `--accent`, `--accent2`, `--line`, `--on`, `--black`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            31,
+            31
+          ]
+        }
+      },
+      {
+        "id": "rule-047",
+        "type": "rules",
+        "title": "מצב כהה",
+        "summary": "לשמור על מצב כהה ב־`prefers-color-scheme: dark`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            32,
+            32
+          ]
+        }
+      },
+      {
+        "id": "rule-048",
+        "type": "rules",
+        "title": "עיצוב כרטיסים",
+        "summary": "כרטיסים במחלקה `.card` עם `border-radius: 16px`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            33,
+            33
+          ]
+        }
+      },
+      {
+        "id": "rule-049",
+        "type": "rules",
+        "title": "עיצוב כפתורים",
+        "summary": "כפתור ראשי ברקע `--accent`. כפתור משני במחלקה `.alt`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "id": "rule-050",
+        "type": "rules",
+        "title": "כפתור עגול",
+        "summary": "כפתור עגול במחלקה `.round`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            35,
+            35
+          ]
+        }
+      },
+      {
+        "id": "rule-051",
+        "type": "rules",
+        "title": "מצב מקש פעיל",
+        "summary": "מצב מקש פעיל במחלקה `.on` עם הצבע `--on`.",
+        "tags": [
+          "css",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            36,
+            36
+          ]
+        }
+      },
+      {
+        "id": "rule-052",
+        "type": "rules",
+        "title": "רוחב קליד לבן",
+        "summary": "רוחב קליד לבן בקוד הוא 44px, ומיקום קליד שחור מחושב כ־`(idx+1)*44-14`. שינוי רוחב מחייב עדכון של החישוב ב־JS.",
+        "tags": [
+          "ui",
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "עיצוב",
+          "line_range": [
+            37,
+            37
+          ]
+        }
+      },
+      {
+        "id": "rule-053",
+        "type": "rules",
+        "title": "מזהי DOM קיימים",
+        "summary": "מזהי DOM קיימים: `helpBtn`, `dict`, `songName`, `askBtn`, `botOut`, `notesIn`, `convBtn`, `convMode`, `convOut`, `song`, `nameMode`, `playMsg`, `playBtn`, `stopBtn`, `clearBtn`, `tempo`, `saveName`, `saveBtn`, `savedList`, `kb`.",
+        "tags": [
+          "dom",
+          "naming"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמות",
+          "line_range": [
+            41,
+            41
+          ]
+        }
+      },
+      {
+        "id": "rule-054",
+        "type": "rules",
+        "title": "מחלקות CSS קצרות",
+        "summary": "מחלקות CSS קצרות לפי תפקיד: `.w` לקליד לבן, `.b` לקליד שחור, `.kb`, `.row`, `.grow`, `.muted`, `.letters`, `.saved`.",
+        "tags": [
+          "css",
+          "naming"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמות",
+          "line_range": [
+            42,
+            42
+          ]
+        }
+      },
+      {
+        "id": "rule-055",
+        "type": "rules",
+        "title": "פונקציות קיימות",
+        "summary": "פונקציות קיימות: `norm`, `toHeb`, `audio`, `tone`, `flash`, `press`, `stop`, `play`, `renderSaved`, `persist`, `convert`, `conv2`, `ask`, `ask2`.",
+        "tags": [
+          "js",
+          "naming"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמות",
+          "line_range": [
+            43,
+            43
+          ]
+        }
+      },
+      {
+        "id": "rule-056",
+        "type": "rules",
+        "title": "מפתח אחסון",
+        "summary": "מפתח האחסון: `kbp_songs`.",
+        "tags": [
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמות",
+          "line_range": [
+            44,
+            44
+          ]
+        }
+      },
+      {
+        "id": "rule-057",
+        "type": "rules",
+        "title": "שינוי שם מזהה",
+        "summary": "בשינוי שם של מזהה, לעדכן גם HTML וגם את כל הקריאות ב־JS.",
+        "tags": [
+          "naming",
+          "js"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמות",
+          "line_range": [
+            45,
+            45
+          ]
+        }
+      },
+      {
+        "id": "rule-058",
+        "type": "rules",
+        "title": "מקור האמת למיפוי",
+        "summary": "מקור האמת למיפוי הוא המערכים `W` ו־`BL` והמילון `H2L`.",
+        "tags": [
+          "mapping"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מיפוי תווים",
+          "line_range": [
+            49,
+            49
+          ]
+        }
+      },
+      {
+        "id": "rule-059",
+        "type": "rules",
+        "title": "שינוי במיפוי",
+        "summary": "כל שינוי במיפוי מחייב עדכון של: `W`, `BL`, `H2L`, טבלת המילון ב־HTML, `PROMPT` של הבוט, והשירים ב־`LIB` אם הם מושפעים.",
+        "tags": [
+          "mapping"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מיפוי תווים",
+          "line_range": [
+            50,
+            50
+          ]
+        }
+      },
+      {
+        "id": "rule-060",
+        "type": "rules",
+        "title": "נגינה דרך `norm`",
+        "summary": "נגינה תמיד עוברת דרך `norm`, כדי שעברית ואנגלית יתנהגו אותו דבר.",
+        "tags": [
+          "js",
+          "mapping"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מיפוי תווים",
+          "line_range": [
+            51,
+            51
+          ]
+        }
+      },
+      {
+        "id": "rule-061",
+        "type": "rules",
+        "title": "תצוגה של אותיות נגינה",
+        "summary": "תצוגה למשתמשת של אותיות נגינה עוברת דרך `toHeb` כשהמקור אנגלי, כמו בשירים של `LIB`.",
+        "tags": [
+          "js",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מיפוי תווים",
+          "line_range": [
+            52,
+            52
+          ]
+        }
+      },
+      {
+        "id": "rule-062",
+        "type": "rules",
+        "title": "זיהוי מקשים פיזיים",
+        "summary": "לזהות מקשים פיזיים לפי `e.code`, לא לפי `e.key`.",
+        "tags": [
+          "js",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מקלדת ואירועים",
+          "line_range": [
+            56,
+            56
+          ]
+        }
+      },
+      {
+        "id": "rule-063",
+        "type": "rules",
+        "title": "התעלמות מ-Ctrl/Meta/Alt",
+        "summary": "להתעלם מ־`e.repeat` ומצירופים עם Ctrl / Meta / Alt.",
+        "tags": [
+          "js",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מקלדת ואירועים",
+          "line_range": [
+            57,
+            57
+          ]
+        }
+      },
+      {
+        "id": "rule-064",
+        "type": "rules",
+        "title": "כתיבה ונגינה",
+        "summary": "כשהפוקוס ב־`#song` ו־`#nameMode` כבוי, מקשי אותיות כותבים לתיבה ומנגנים.",
+        "tags": [
+          "js",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מקלדת ואירועים",
+          "line_range": [
+            58,
+            58
+          ]
+        }
+      },
+      {
+        "id": "rule-065",
+        "type": "rules",
+        "title": "אי נגינה בשדות קלט",
+        "summary": "כשהפוקוס בשדה `INPUT` או `TEXTAREA` אחר, לא לנגן מהמקלדת.",
+        "tags": [
+          "js",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מקלדת ואירועים",
+          "line_range": [
+            59,
+            59
+          ]
+        }
+      },
+      {
+        "id": "rule-066",
+        "type": "rules",
+        "title": "לחיצה על מקש מסך",
+        "summary": "לחיצה על מקש מסך משתמשת ב־`pointerdown` עם `preventDefault`.",
+        "tags": [
+          "js",
+          "events"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "מקלדת ואירועים",
+          "line_range": [
+            60,
+            60
+          ]
+        }
+      },
+      {
+        "id": "rule-067",
+        "type": "rules",
+        "title": "יצירת AudioContext",
+        "summary": "ליצור או לחדש `AudioContext` רק מתוך פעולת משתמשת, דרך `audio()`.",
+        "tags": [
+          "audio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סאונד ונגינה",
+          "line_range": [
+            64,
+            64
+          ]
+        }
+      },
+      {
+        "id": "rule-068",
+        "type": "rules",
+        "title": "עצירת נגינה",
+        "summary": "לפני נגינת שיר חדש לקרוא ל־`stop()`, כדי לא להשאיר אוסילטורים וטיימרים פתוחים.",
+        "tags": [
+          "audio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סאונד ונגינה",
+          "line_range": [
+            65,
+            65
+          ]
+        }
+      },
+      {
+        "id": "rule-069",
+        "type": "rules",
+        "title": "שמירת סוג גל ומעטפת עוצמה",
+        "summary": "לשמור על סוג הגל `triangle` ועל מעטפת העוצמה הקיימת, אלא אם משנים את אופי הסאונד במכוון.",
+        "tags": [
+          "audio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סאונד ונגינה",
+          "line_range": [
+            66,
+            66
+          ]
+        }
+      },
+      {
+        "id": "rule-070",
+        "type": "rules",
+        "title": "לקיחת מהירות נגינה",
+        "summary": "מהירות נלקחת מ־`#tempo` בזמן תחילת הנגינה.",
+        "tags": [
+          "audio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סאונד ונגינה",
+          "line_range": [
+            67,
+            67
+          ]
+        }
+      },
+      {
+        "id": "rule-071",
+        "type": "rules",
+        "title": "המרת תווים חיה",
+        "summary": "המרה חיה בממשק רצה ב־`conv2`, לא ב־`convert`.",
+        "tags": [
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "המרת תווים",
+          "line_range": [
+            71,
+            71
+          ]
+        }
+      },
+      {
+        "id": "rule-072",
+        "type": "rules",
+        "title": "סימון תו לא מזוהה",
+        "summary": "תו שלא זוהה או מחוץ לטווח מסומן ב־`?` ומופיע ברשימת `bad`.",
+        "tags": [
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "המרת תווים",
+          "line_range": [
+            72,
+            72
+          ]
+        }
+      },
+      {
+        "id": "rule-073",
+        "type": "rules",
+        "title": "דילוג על כותרות",
+        "summary": "כותרות בסוגריים מרובעים מדולגות.",
+        "tags": [
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "המרת תווים",
+          "line_range": [
+            73,
+            73
+          ]
+        }
+      },
+      {
+        "id": "rule-074",
+        "type": "rules",
+        "title": "אוקטבה ראשונה במצב `rel`",
+        "summary": "במצב `rel` התו הראשון בלי מספר מתחיל באוקטבה האמצעית (`60 + b`).",
+        "tags": [
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "המרת תווים",
+          "line_range": [
+            74,
+            74
+          ]
+        }
+      },
+      {
+        "id": "rule-075",
+        "type": "rules",
+        "title": "תנאי לשמירה",
+        "summary": "לשמור רק כשיש גם שם וגם תווים אחרי `trim`. אם חסר אחד מהם, `saveBtn` יוצא בלי הודעה.",
+        "tags": [
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמירה ואחסון",
+          "line_range": [
+            78,
+            78
+          ]
+        }
+      },
+      {
+        "id": "rule-076",
+        "type": "rules",
+        "title": "כתיבה ל-localStorage",
+        "summary": "לכתוב ל־`localStorage` רק דרך `persist`.",
+        "tags": [
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמירה ואחסון",
+          "line_range": [
+            79,
+            79
+          ]
+        }
+      },
+      {
+        "id": "rule-077",
+        "type": "rules",
+        "title": "קריאה מ-localStorage",
+        "summary": "לקרוא מ־`localStorage` עם `try/catch` ו־`JSON.parse`, כמו בטעינה הנוכחית.",
+        "tags": [
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמירה ואחסון",
+          "line_range": [
+            80,
+            80
+          ]
+        }
+      },
+      {
+        "id": "rule-078",
+        "type": "rules",
+        "title": "רינדור רשימת שמורים",
+        "summary": "לרנדר את רשימת השמורים עם `textContent`, לא עם `innerHTML` של קלט משתמשת.",
+        "tags": [
+          "ui",
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "שמירה ואחסון",
+          "line_range": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "id": "rule-079",
+        "type": "rules",
+        "title": "טיפול בכשל localStorage",
+        "summary": "כשל ב־`localStorage` לא מפיל את הדף: בטעינה מתחילים ממערך ריק, ובשמירה הבליעה שקטה.",
+        "tags": [
+          "errors",
+          "storage"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            85,
+            85
+          ]
+        }
+      },
+      {
+        "id": "rule-080",
+        "type": "rules",
+        "title": "הצגת כשל בוט",
+        "summary": "כשל של הבוט מוצג ב־`#botOut` בעברית, כולל קוד או הודעת השגיאה אם יש, והפניה לשירים המוכנים.",
+        "tags": [
+          "errors",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            86,
+            86
+          ]
+        }
+      },
+      {
+        "id": "rule-081",
+        "type": "rules",
+        "title": "טיפול בתשובה ריקה מהבוט",
+        "summary": "אם `claude.use(\"sample\")` מחזיר ערך ריק, מוצגת הודעה שהבוט אינו זמין בתצוגה הזאת.",
+        "tags": [
+          "errors",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            87,
+            87
+          ]
+        }
+      },
+      {
+        "id": "rule-082",
+        "type": "rules",
+        "title": "הצגת פלט ריק בממיר",
+        "summary": "הממיר מציג `כתבי קודם כמה תווים.` כשהפלט ריק.",
+        "tags": [
+          "errors",
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            88,
+            88
+          ]
+        }
+      },
+      {
+        "id": "rule-083",
+        "type": "rules",
+        "title": "הצגת תווים לא מומרים",
+        "summary": "תווים שלא הומרו מוצגים למשתמשת עם הרשימה והסימון `?`.",
+        "tags": [
+          "errors",
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            89,
+            89
+          ]
+        }
+      },
+      {
+        "id": "rule-084",
+        "type": "rules",
+        "title": "עצירת אוסילטור",
+        "summary": "`o.stop()` בעצירה עטוף ב־`try/catch`, כי אוסילטור שכבר נעצר זורק שגיאה.",
+        "tags": [
+          "errors",
+          "audio"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            90,
+            90
+          ]
+        }
+      },
+      {
+        "id": "rule-085",
+        "type": "rules",
+        "title": "הצגת שגיאות בעברית",
+        "summary": "לא להציג למשתמשת מחסנית שגיאה באנגלית במקום הודעה בעברית.",
+        "tags": [
+          "errors",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "טיפול בשגיאות",
+          "line_range": [
+            91,
+            91
+          ]
+        }
+      },
+      {
+        "id": "rule-086",
+        "type": "rules",
+        "title": "בדיקת LIB לפני קריאה ל-ask",
+        "summary": "`ask2` בודק קודם את `LIB`, ורק אחר כך קורא ל־`ask`.",
+        "tags": [
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "בוט השירים",
+          "line_range": [
+            95,
+            95
+          ]
+        }
+      },
+      {
+        "id": "rule-087",
+        "type": "rules",
+        "title": "דרישת פלט מהבוט",
+        "summary": "`PROMPT` מבקש פלט של אותיות בלבד, בלי הסבר ובלי backticks.",
+        "tags": [
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "בוט השירים",
+          "line_range": [
+            96,
+            96
+          ]
+        }
+      },
+      {
+        "id": "rule-088",
+        "type": "rules",
+        "title": "סינון תווים זרים",
+        "summary": "אחרי התשובה מסננים תווים זרים לפני תצוגה או נגינה.",
+        "tags": [
+          "bot",
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "בוט השירים",
+          "line_range": [
+            97,
+            97
+          ]
+        }
+      },
+      {
+        "id": "rule-089",
+        "type": "rules",
+        "title": "השבתה והפעלת כפתור בקשה",
+        "summary": "בזמן בקשה הכפתור `#askBtn` מושבת, ובסוף מופעל מחדש גם במקרה של שגיאה.",
+        "tags": [
+          "ui",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "בוט השירים",
+          "line_range": [
+            98,
+            98
+          ]
+        }
+      },
+      {
+        "id": "rule-090",
+        "type": "rules",
+        "title": "נגישות לכפתור עזרה",
+        "summary": "לכפתור העזרה יש `aria-label` ו־`title` בעברית: `מילון והסברים`.",
+        "tags": [
+          "accessibility",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "נגישות בסיסית שכבר קיימת",
+          "line_range": [
+            102,
+            102
+          ]
+        }
+      },
+      {
+        "id": "rule-091",
+        "type": "rules",
+        "title": "נגישות לשדות קלט",
+        "summary": "שדות הקלט כוללים `placeholder` בעברית.",
+        "tags": [
+          "accessibility",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "נגישות בסיסית שכבר קיימת",
+          "line_range": [
+            103,
+            103
+          ]
+        }
+      },
+      {
+        "id": "rule-092",
+        "type": "rules",
+        "title": "בטול בדיקת איות",
+        "summary": "`spellcheck=\"false\"` על תיבות התווים והשיר.",
+        "tags": [
+          "accessibility",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "נגישות בסיסית שכבר קיימת",
+          "line_range": [
+            104,
+            104
+          ]
+        }
+      },
+      {
+        "id": "rule-093",
+        "type": "rules",
+        "title": "תצוגה במכשירים עם מגרעת",
+        "summary": "`viewport-fit=cover` ו־`env(safe-area-inset-*)` לתצוגה במכשירים עם מגרעת.",
+        "tags": [
+          "ui",
+          "rtl"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "נגישות בסיסית שכבר קיימת",
+          "line_range": [
+            105,
+            105
+          ]
+        }
+      },
+      {
+        "id": "rule-094",
+        "type": "rules",
+        "title": "שימוש ב-var ופונקציות רגילות",
+        "summary": "לשתמש ב־`var` ובפונקציות רגילות, כמו בשאר הקובץ, אלא אם מחליטים במפורש לעבור לסגנון אחר בכל הקובץ.",
+        "tags": [
+          "javascript"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סגנון JavaScript קיים",
+          "line_range": [
+            109,
+            109
+          ]
+        }
+      },
+      {
+        "id": "rule-095",
+        "type": "rules",
+        "title": "שמירת IIFE שלם",
+        "summary": "לא לפצל את ה־IIFE בלי סיבה.",
+        "tags": [
+          "javascript"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סגנון JavaScript קיים",
+          "line_range": [
+            110,
+            110
+          ]
+        }
+      },
+      {
+        "id": "rule-096",
+        "type": "rules",
+        "title": "מיקום מחרוזות ממשק",
+        "summary": "מחרוזות ממשק נשארות בתוך הקובץ, בלי קובץ תרגום נפרד.",
+        "tags": [
+          "javascript",
+          "i18n"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/rules.md",
+          "anchor": "סגנון JavaScript קיים",
+          "line_range": [
+            111,
+            111
+          ]
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "id": "warn-001",
+        "type": "warnings",
+        "title": "מיפוי אותיות לצלילים",
+        "summary": "לא לשנות אות במקום אחד בלבד. המיפוי כתוב בשלושה מקומות (`index.html`, המשתנים `H2L` ו-`PROMPT` וטבלת המילון `dict`), ואי-התאמה תגרום לבוט להחזיר צלילים שגויים. שינוי גם ישבש שירים שכבר נשמרו.",
+        "tags": [
+          "mapping",
+          "sounds",
+          "persistence"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "מיפוי האותיות לצלילים",
+          "line_range": [
+            5,
+            9
+          ]
+        }
+      },
+      {
+        "id": "warn-002",
+        "type": "warnings",
+        "title": "מבנה השירים השמורים",
+        "summary": "לא לשנות את המפתח `kbp_songs` או את השדות `name` ו-`notes` בלי להמיר את הנתונים הקיימים (`index.html`, `persist` ו-`renderSaved`). אחרת השירים השמורים לא יוצגו או לא ינוגנו.",
+        "tags": [
+          "storage",
+          "songs",
+          "structure"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "מבנה השירים השמורים",
+          "line_range": [
+            11,
+            15
+          ]
+        }
+      },
+      {
+        "id": "warn-003",
+        "type": "warnings",
+        "title": "מחיקת שיר ללא אישור",
+        "summary": "לחיצה על ✕ מוחקת את השיר מיד, בלי אישור ובלי אפשרות לשחזר (`index.html`, `renderSaved`).",
+        "tags": [
+          "ui",
+          "delete",
+          "songs"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "מחיקת שיר ללא אישור",
+          "line_range": [
+            17,
+            21
+          ]
+        }
+      },
+      {
+        "id": "warn-004",
+        "type": "warnings",
+        "title": "הפעלת הצליל בדפדפן",
+        "summary": "לא ליצור את `AudioContext` בזמן טעינת הדף (`index.html`, `audio`). דפדפנים חוסמים צליל עד שהמשתמשת לוחצת על משהו.",
+        "tags": [
+          "audio",
+          "browser",
+          "autoplay"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "הפעלת הצליל בדפדפן",
+          "line_range": [
+            23,
+            27
+          ]
+        }
+      },
+      {
+        "id": "warn-005",
+        "type": "warnings",
+        "title": "דו דיאז חסר בבוט השירים",
+        "summary": "הצליל דו# (האות ׳) אינו מופיע בהוראות לבוט, וגם נמחק בניקוי התשובה (`index.html`, `PROMPT` ו-`ask`). לכן שיר שדורש דו# לא יחזור מהבוט במדויק.",
+        "tags": [
+          "bug",
+          "sounds",
+          "bot"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "דו דיאז חסר בבוט השירים",
+          "line_range": [
+            29,
+            33
+          ]
+        }
+      },
+      {
+        "id": "warn-006",
+        "type": "warnings",
+        "title": "נתיב הבוט תלוי בסביבת Claude",
+        "summary": "`claude.use(\"sample\")` קיים רק כשהדף רץ בתוך Claude. אין להסיר את הבדיקה שלפניו (`index.html`, `ask`).",
+        "tags": [
+          "environment",
+          "bot",
+          "claude"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "נתיב הבוט תלוי בסביבת Claude",
+          "line_range": [
+            35,
+            39
+          ]
+        }
+      },
+      {
+        "id": "warn-007",
+        "type": "warnings",
+        "title": "הנגן משתמש בהגדרה של הממיר",
+        "summary": "כשמנגנים שמות תווים, האוקטבה נקבעת לפי הבחירה באזור הממיר. שינוי בממיר משפיע גם על הנגן (`index.html`, `playBtn` ו-`convMode`).",
+        "tags": [
+          "player",
+          "converter",
+          "octave"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "הנגן משתמש בהגדרה של הממיר",
+          "line_range": [
+            41,
+            45
+          ]
+        }
+      },
+      {
+        "id": "warn-008",
+        "type": "warnings",
+        "title": "טווח קלידים מוגבל",
+        "summary": "הטווח הוא מ-C3 עד D5, וקלידים שחורים קיימים רק באוקטבה האמצעית. תו אחר מומר ל-`?` (`index.html`, `W` ו-`BL`).",
+        "tags": [
+          "keyboard",
+          "range",
+          "notes"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/warnings.md",
+          "anchor": "טווח קלידים מוגבל",
+          "line_range": [
+            47,
+            51
+          ]
+        }
+      },
+      {
+        "id": "warn-009",
+        "type": "warnings",
+        "title": "מיפוי האותיות, המקשים וה־MIDI",
+        "summary": "המערכים `W`, `BL`, `H2L`, טבלת המילון, `PROMPT` ו־`LIB` חייבים להישאר מסונכרנים. שינוי של אות אחת בלי עדכון כל המקומות ישבור נגינה, המרה, תצוגת מקלדת, או את בוט השירים. לבדוק אחרי כל שינוי: לחיצה על המסך, הקלדה במקלדת עברית, הקלדה במקלדת אנגלית, ניגון שיר מ־`LIB`, והמרת `דו רה מי`.",
+        "tags": [
+          "mapping",
+          "midi",
+          "sync"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "מיפוי האותיות, המקשים וה־MIDI",
+          "line_range": [
+            7,
+            13
+          ]
+        }
+      },
+      {
+        "id": "warn-010",
+        "type": "warnings",
+        "title": "זיהוי מקלדת לפי `e.code`",
+        "summary": "הנגינה והכתיבה לתיבת השיר תלויות ב־`e.code` (`KeyA` עד `KeyZ`, `Minus`, `Comma`). מעבר ל־`e.key` ישבור מקלדת עברית, כי האות שמוחזרת תהיה עברית ולא תואמת ל־`MIDI`.",
+        "tags": [
+          "keyboard",
+          "event",
+          "rtl"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "זיהוי מקלדת לפי `e.code`",
+          "line_range": [
+            15,
+            19
+          ]
+        }
+      },
+      {
+        "id": "warn-011",
+        "type": "warnings",
+        "title": "חישוב מיקום הקלידים השחורים",
+        "summary": "המיקום נקבע ב־JS: `d.style.left = ((idx+1)*44-14)px`. הרוחב 44 תואם ל־`.w { width: 44px }`. שינוי CSS של רוחב הקליד בלי עדכון החישוב יזיז את הקלידים השחורים מהמקום.",
+        "tags": [
+          "css",
+          "layout",
+          "piano"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "חישוב מיקום הקלידים השחורים",
+          "line_range": [
+            21,
+            25
+          ]
+        }
+      },
+      {
+        "id": "warn-012",
+        "type": "warnings",
+        "title": "`PROMPT` של הבוט חסר את דו דיאז",
+        "summary": "המילון והמיפוי כוללים `׳` / `'` כ־C#4 (מקש W, MIDI 61). ב־`PROMPT` רשימת הקלידים השחורים היא רק `ק=D#4 א=F#4 ט=G#4 ו=A#4`, בלי `׳`. בוט שמסתמך על הפרומפט עלול לא להשתמש בדו דיאז גם כשהמנגינה צריכה אותו.",
+        "tags": [
+          "bot",
+          "prompt",
+          "notes"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "`PROMPT` של הבוט חסר את דו דיאז",
+          "line_range": [
+            27,
+            31
+          ]
+        }
+      },
+      {
+        "id": "warn-013",
+        "type": "warnings",
+        "title": "תלות ב־`claude.use(\"sample\")`",
+        "summary": "`ask` קורא ל־`claude.use(\"sample\")` בלי לבדוק קודם אם `claude` קיים. בפתיחה מקומית של הקובץ זה נכנס ל־`catch` ומציג הודעת שגיאה. השירים ב־`LIB` ממשיכים לעבוד. אין להניח שהבוט החכם זמין בכל סביבת הרצה.",
+        "tags": [
+          "api",
+          "dependency",
+          "local"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "תלות ב־`claude.use(\"sample\")`",
+          "line_range": [
+            33,
+            37
+          ]
+        }
+      },
+      {
+        "id": "warn-014",
+        "type": "warnings",
+        "title": "טווח התווים המוגבל",
+        "summary": "אפשר לנגן רק MIDI 48–74, ודיאזים רק באוקטבה האמצעית. הממיר מסמן כל תו מחוץ לטווח ב־`?`. הוספת אוקטבות או במולים מחייבת הרחבה של `W` / `BL` / `MIDI` / המקלדת על המסך, לא רק של הביטוי הרגולרי.",
+        "tags": [
+          "midi",
+          "range",
+          "notes"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "טווח התווים המוגבל",
+          "line_range": [
+            39,
+            43
+          ]
+        }
+      },
+      {
+        "id": "warn-015",
+        "type": "warnings",
+        "title": "`AudioContext` ואוסילטורים חיים",
+        "summary": "`audio()` יוצר הקשר שמע וקורא ל־`resume` בלי `await`. `tone` דוחף כל אוסילטור ל־`live`. אם `stop` לא נקרא לפני נגינה חדשה, או אם טיימרים לא נוקו, יישארו צלילים והדגשות מקשים. כל מסלול נגינה חדש צריך לעבור דרך `play` או `stop`.",
+        "tags": [
+          "audio",
+          "oscillator",
+          "memory"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "`AudioContext` ואוסילטורים חיים",
+          "line_range": [
+            45,
+            49
+          ]
+        }
+      },
+      {
+        "id": "warn-016",
+        "type": "warnings",
+        "title": "תיבת `#song` חוטפת הקלדה",
+        "summary": "כשהפוקוס ב־`#song` ו־`#nameMode` כבוי, כל מקש אות פיזי נחסם ב־`preventDefault` ומוחלף באות עברית. זה מכוון לנגינה תוך כדי כתיבה, אבל מונע הקלדה חופשית של טקסט אחר בתיבה. מצב שמות תווים חייב להישאר על `#nameMode`, אחרת אי אפשר לכתוב `דו רה מי` בחופשיות.",
+        "tags": [
+          "input",
+          "rtl",
+          "ui"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "תיבת `#song` חוטפת הקלדה",
+          "line_range": [
+            51,
+            55
+          ]
+        }
+      },
+      {
+        "id": "warn-017",
+        "type": "warnings",
+        "title": "זיהוי אוטומטי של שמות תווים בנגן",
+        "summary": "`playBtn` מפעיל המרה אם `#nameMode` מסומן, או אם הטקסט מכיל מילה כמו `דו` / `רה` / `מי` לפי הביטוי: `/(^|[\\s,])(דו|רה|מי|פה|סול|לה|סי)(?=[\\s,\\-]|$)/`. שיר אותיות שכולל במקרה רצף כזה עלול לעבור המרה במקום נגינה ישירה. לעומת זאת, לחיצה על שיר שמור קוראת ל־`play(s.notes)` בלי בדיקת `nameMode` ובלי `conv2`.",
+        "tags": [
+          "player",
+          "conversion",
+          "regex"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "זיהוי אוטומטי של שמות תווים בנגן",
+          "line_range": [
+            57,
+            64
+          ]
+        }
+      },
+      {
+        "id": "warn-018",
+        "type": "warnings",
+        "title": "הפונקציה `convert` אינה בשימוש",
+        "summary": "`convert` מוגדרת בקוד, אבל `#convBtn` ו־`playBtn` קוראים ל־`conv2`. תיקון או שינוי ב־`convert` לא ישפיע על הממשק. `convert` גם לא תומכת במצב יחסי, בחצים, או במול.",
+        "tags": [
+          "function",
+          "unused",
+          "conversion"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "הפונקציה `convert` אינה בשימוש",
+          "line_range": [
+            66,
+            70
+          ]
+        }
+      },
+      {
+        "id": "warn-019",
+        "type": "warnings",
+        "title": "התאמת שירים ב־`LIB`",
+        "summary": "`ask2` מחפש מפתח ששווה לשם או שהשם מכיל את המפתח המלא (`name.indexOf(k) > -1`). השם `יום הולדת` לא ימצא את `יום הולדת שמח`. השם `כוכב כוכב בבקשה` כן ימצא את `כוכב כוכב`. שינוי שמות ב־`LIB` משנה את ההתאמה.",
+        "tags": [
+          "library",
+          "search",
+          "matching"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "התאמת שירים ב־`LIB`",
+          "line_range": [
+            72,
+            76
+          ]
+        }
+      },
+      {
+        "id": "warn-020",
+        "type": "warnings",
+        "title": "סינון פלט הבוט",
+        "summary": "אחרי התשובה נשמרים רק אותיות עבריות, פסיק, מקף ורווח. אם הבוט יחזיר אותיות אנגליות, הן יימחקו והשיר עלול להיחשב קצר מדי. הסף הוא שלוש אותיות אחרי סינון, או הפלט המדויק `?`.",
+        "tags": [
+          "bot",
+          "rtl",
+          "validation"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "סינון פלט הבוט",
+          "line_range": [
+            78,
+            82
+          ]
+        }
+      },
+      {
+        "id": "warn-021",
+        "type": "warnings",
+        "title": "localStorage והמפתח kbp_songs",
+        "summary": "השירים השמורים חיים רק בדפדפן הנוכחי. שינוי שם המפתח, שינוי מבנה `{name, notes}`, או מעבר לדומיין אחר יאבדו את הרשימה הקיימת. אין ייצוא ואין גיבוי. כשל כתיבה נבלע בשקט ב־`persist`.",
+        "tags": [
+          "storage",
+          "persistence"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "`localStorage` והמפתח `kbp_songs`",
+          "line_range": [
+            84,
+            88
+          ]
+        }
+      },
+      {
+        "id": "warn-022",
+        "type": "warnings",
+        "title": "שמירה בלי משוב כשחסר שם או תווים",
+        "summary": "`saveBtn` עושה `return` אם השם או התווים ריקים אחרי `trim`. אין הודעה למשתמשת. שינוי ההתנהגות צריך להישאר ברור, כי כרגע אין ולידציה גלויה.",
+        "tags": [
+          "ui",
+          "validation"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "שמירה בלי משוב כשחסר שם או תווים",
+          "line_range": [
+            90,
+            94
+          ]
+        }
+      },
+      {
+        "id": "warn-023",
+        "type": "warnings",
+        "title": "נגינה מדלגת על תווים לא מזוהים",
+        "summary": "במצב אותיות, `play` מדלג על כל תו שאינו במפתח `MIDI`, פסיק, רווח או מקף, בלי לכתוב ל־`#playMsg`. רק מסלול שמות התווים מציג `לא זיהיתי: ...`.",
+        "tags": [
+          "playback",
+          "midi"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "נגינה מדלגת על תווים לא מזוהים",
+          "line_range": [
+            96,
+            100
+          ]
+        }
+      },
+      {
+        "id": "warn-024",
+        "type": "warnings",
+        "title": "innerHTML בבניית המקלדת",
+        "summary": "הקלידים הלבנים נוצרים עם `d.innerHTML = \"<b>\"+L2H[k[0]]+\"</b><small>\"+k[2]+\"</small>\"`. הערכים מגיעים ממערכים קבועים בקוד, לא מקלט משתמשת. אין להזרים לכאן טקסט חופשי.",
+        "tags": [
+          "security",
+          "dom"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "`innerHTML` בבניית המקלדת",
+          "line_range": [
+            102,
+            106
+          ]
+        }
+      },
+      {
+        "id": "warn-025",
+        "type": "warnings",
+        "title": "ערכת נושא",
+        "summary": "המצב הכהה תלוי ב־`prefers-color-scheme` ובכך שאין `data-theme=\"light\"` על `:root`. הוספת מתג ערכה בלי לעדכן את הסלקטור תשבור את המצב הכהה או תנעל ערכה אחת.",
+        "tags": [
+          "ui",
+          "theme"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "ערכת נושא",
+          "line_range": [
+            108,
+            112
+          ]
+        }
+      },
+      {
+        "id": "warn-026",
+        "type": "warnings",
+        "title": "אין בדיקות אוטומטיות ואין git",
+        "summary": "אין קבצי בדיקה, אין CI, ואין היסטוריית commits בתיקייה. כל שינוי צריך בדיקה ידנית בדפדפן: מקלדת, נגן, ממיר בשני המצבים, שמירה ומחיקה, מילון, ושלושת השירים המוכנים.",
+        "tags": [
+          "testing",
+          "workflow"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/warnings.md",
+          "anchor": "אין בדיקות אוטומטיות ואין git",
+          "line_range": [
+            114,
+            118
+          ]
+        }
+      }
+    ],
+    "changes": [
+      {
+        "id": "chg-001",
+        "type": "changes",
+        "title": "הגרסה המתועדת הראשונה",
+        "summary": "האפליקציה כללה מקלדת, נגן, ממיר תווים, בוט שירים, שמירת שירים ומילון. זהו מועד העדכון האחרון של הגרסה המקורית, ולא בהכרח מועד יצירתה.",
+        "tags": [
+          "app-features"
+        ],
+        "level": null,
+        "observed_at": "2026-12-09",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/changelog.md",
+          "anchor": "2026-12-09 – הגרסה המתועדת הראשונה",
+          "line_range": [
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "id": "chg-002",
+        "type": "changes",
+        "title": "תיקוני באגים",
+        "summary": "תוקן: מקש ללא צליל אינו מוסיף עוד אות אנגלית לתיבת הנגן. תוקן: בהרצה מקומית בוט השירים מציג הודעה ברורה ולא שגיאה טכנית.",
+        "tags": [
+          "bugfix",
+          "player",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/changelog.md",
+          "anchor": "2026-12-20 – תיקוני באגים",
+          "line_range": [
+            10,
+            13
+          ]
+        }
+      },
+      {
+        "id": "chg-003",
+        "type": "changes",
+        "title": "ניקוי קוד",
+        "summary": "הוסרה הפונקציה `convert` והביטוי `NOTE_RE`, שלא היו בשימוש. מבנה הנתונים ב-`kbp_songs` לא השתנה.",
+        "tags": [
+          "refactoring",
+          "code-cleanup"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/changelog.md",
+          "anchor": "2026-12-20 – ניקוי קוד",
+          "line_range": [
+            15,
+            18
+          ]
+        }
+      },
+      {
+        "id": "chg-004",
+        "type": "changes",
+        "title": "תיעוד",
+        "summary": "נוספו `CLAUDE.md` והתיקיות `.claude/rules` ו-`.claude/notes`. נוספה התיקייה `.claude/docs` עם שישה קבצים: `spec.md`, `decisions.md`, `rules.md`, `warnings.md`, `changelog.md` ו-`plan.md`. בזמן הסריקה התגלה שדו# חסר בבוט השירים. הבאג תועד ועדיין לא תוקן.",
+        "tags": [
+          "documentation",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/changelog.md",
+          "anchor": "2026-12-20 – תיעוד",
+          "line_range": [
+            20,
+            24
+          ]
+        }
+      },
+      {
+        "id": "chg-005",
+        "type": "changes",
+        "title": "הופעת הקובץ `keyboard-piano.html`",
+        "summary": "הקובץ נוצר או הורד לתיקייה ב־2026-12-20 בשעה 20:05. כולל פסנתר מקלדת עם Web Audio API, מיפוי אותיות עבריות, נגינה מהמסך ומהמקלדת, נגן שירים, מצב כתיבת שמות תווים, ממיר תווים, בוט שירים, שמירת שירים ב־`localStorage`, מילון עזרה, מצב כהה וממשק RTL.",
+        "tags": [
+          "web-audio",
+          "rtl",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/changelog.md",
+          "anchor": "2026-12-20 — הופעת הקובץ `keyboard-piano.html`",
+          "line_range": [
+            7,
+            23
+          ]
+        }
+      },
+      {
+        "id": "chg-006",
+        "type": "changes",
+        "title": "יצירת תיעוד ב־`.claude/docs/`",
+        "summary": "נוספה תיקיית תיעוד עם הקבצים `spec.md`, `decisions.md`, `rules.md`, `warnings.md`, `changelog.md`, `plan.md`. קוד היישום לא שונה.",
+        "tags": [
+          "documentation"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/changelog.md",
+          "anchor": "2026-12-20 — יצירת תיעוד ב־`.claude/docs/`",
+          "line_range": [
+            25,
+            36
+          ]
+        }
+      },
+      {
+        "id": "chg-007",
+        "type": "changes",
+        "title": "שינוי שם תיקיית התיעוד ל־`.grok/docs/`",
+        "summary": "תיקיית התיעוד הועברה מ־`.claude/docs/` ל־`.grok/docs/`. תוכן הקבצים עודכן בהתאם לנתיב החדש. קוד היישום לא שונה.",
+        "tags": [
+          "documentation"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/changelog.md",
+          "anchor": "2026-12-20 — שינוי שם תיקיית התיעוד ל־`.grok/docs/`",
+          "line_range": [
+            38,
+            40
+          ]
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-001",
+        "type": "tasks",
+        "title": "תיקון דו# בבוט השירים",
+        "summary": "הוספת ׳ ל-`PROMPT` ואפשרות לניקוי התשובה ב-`ask`.",
+        "tags": [
+          "bot",
+          "songs",
+          "prompt"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות גבוהה",
+          "line_range": [
+            9,
+            9
+          ]
+        }
+      },
+      {
+        "id": "task-002",
+        "type": "tasks",
+        "title": "אישור לפני מחיקת שיר שמור",
+        "summary": "לבקש אישור לפני מחיקת שיר שמור.",
+        "tags": [
+          "ui",
+          "songs"
+        ],
+        "level": "high",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות גבוהה",
+          "line_range": [
+            10,
+            10
+          ]
+        }
+      },
+      {
+        "id": "task-003",
+        "type": "tasks",
+        "title": "שמירת מהירות השיר",
+        "summary": "שמירת המהירות עם השיר בשדה חדש `tempo`. שירים ישנים ינוגנו במהירות 120.",
+        "tags": [
+          "songs",
+          "tempo"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות בינונית",
+          "line_range": [
+            14,
+            14
+          ]
+        }
+      },
+      {
+        "id": "task-004",
+        "type": "tasks",
+        "title": "הצגת הודעה בשמירה כושלת",
+        "summary": "הצגת הודעה כששמירה נכשלת או כשחסר שם לשיר.",
+        "tags": [
+          "ui",
+          "songs"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות בינונית",
+          "line_range": [
+            15,
+            15
+          ]
+        }
+      },
+      {
+        "id": "task-005",
+        "type": "tasks",
+        "title": "טיפול בשמירת שני שירים באותו שם",
+        "summary": "לטפל בשמירת שני שירים באותו שם.",
+        "tags": [
+          "songs",
+          "storage"
+        ],
+        "level": "medium",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות בינונית",
+          "line_range": [
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "id": "task-006",
+        "type": "tasks",
+        "title": "הוספת קלידים שחורים לאוקטבה הנמוכה",
+        "summary": "הוספת קלידים שחורים לאוקטבה הנמוכה.",
+        "tags": [
+          "ui",
+          "keyboard"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות נמוכה",
+          "line_range": [
+            20,
+            20
+          ]
+        }
+      },
+      {
+        "id": "task-007",
+        "type": "tasks",
+        "title": "הוספת בדיקות אוטומטיות לממיר `conv2`",
+        "summary": "הוספת בדיקות אוטומטיות לממיר `conv2`.",
+        "tags": [
+          "testing",
+          "conv2"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות נמוכה",
+          "line_range": [
+            21,
+            21
+          ]
+        }
+      },
+      {
+        "id": "task-008",
+        "type": "tasks",
+        "title": "ייצוא וייבוא של שירים",
+        "summary": "לאפשר ייצוא וייבוא של שירים, כדי להעביר אותם בין מכשירים.",
+        "tags": [
+          "songs",
+          "export",
+          "import"
+        ],
+        "level": "low",
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/docs/plan.md",
+          "anchor": "עדיפות נמוכה",
+          "line_range": [
+            22,
+            22
+          ]
+        }
+      },
+      {
+        "id": "task-009",
+        "type": "tasks",
+        "title": "להשלים את דו דיאז ב־`PROMPT` של הבוט",
+        "summary": "במיפוי ובמילון קיים `׳` כ־C#4. ב־`PROMPT` הקלידים השחורים מתחילים מ־`ק=D#4`. צריך ליישר את הפרומפט למיפוי האמיתי, ואז לבדוק שהבוט יכול להחזיר `׳` כשצריך.",
+        "tags": [
+          "prompt",
+          "mapping",
+          "bot"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "להשלים את דו דיאז ב־`PROMPT` של הבוט",
+          "line_range": [
+            9,
+            13
+          ]
+        }
+      },
+      {
+        "id": "task-010",
+        "type": "tasks",
+        "title": "ליישר את נגינת שיר שמור עם מצב שמות התווים",
+        "summary": "`playBtn` ממיר שמות תווים דרך `conv2` כשצריך. לחיצה על שיר שמור קוראת ל־`play(s.notes)` ישירות. אם נשמר טקסט של שמות תווים, הנגינה מהרשימה עלולה לדלג עליו. צריך להחליט אם שמירה ונגינה מהרשימה עוברות באותו מסלול כמו כפתור הנגן.",
+        "tags": [
+          "playback",
+          "conversion",
+          "saved-songs"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "ליישר את נגינת שיר שמור עם מצב שמות התווים",
+          "line_range": [
+            15,
+            19
+          ]
+        }
+      },
+      {
+        "id": "task-011",
+        "type": "tasks",
+        "title": "להציג משוב כשנגינה מדלגת על תווים",
+        "summary": "במצב אותיות, `play` מדלג בשקט על תווים לא מזוהים. הממיר כבר יודע להציג רשימת כשלונות. אפשר להציג הודעה דומה ב־`#playMsg` כשיש תווים שלא נוגנו.",
+        "tags": [
+          "feedback",
+          "playback",
+          "ui"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "להציג משוב כשנגינה מדלגת על תווים",
+          "line_range": [
+            21,
+            25
+          ]
+        }
+      },
+      {
+        "id": "task-012",
+        "type": "tasks",
+        "title": "להציג משוב כששמירה נכשלת בגלל שדות ריקים",
+        "summary": "`saveBtn` יוצא בלי הודעה אם חסר שם או תווים. כרגע המשתמשת לא יודעת למה השיר לא נשמר.",
+        "tags": [
+          "feedback",
+          "ui",
+          "saving"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "להציג משוב כששמירה נכשלת בגלל שדות ריקים",
+          "line_range": [
+            27,
+            31
+          ]
+        }
+      },
+      {
+        "id": "task-013",
+        "type": "tasks",
+        "title": "לטפל ב־`convert` שאינה בשימוש",
+        "summary": "`convert` נשארת בקוד ו־`conv2` היא ההמרה החיה. צריך או למחוק את `convert` אחרי בדיקה שאין קריאה אליה, או לתעד במפורש למה היא נשארת. אין לשנות את `convert` מתוך מחשבה שזה הממיר של הממשק.",
+        "tags": [
+          "code-cleanup",
+          "conversion"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "לטפל ב־`convert` שאינה בשימוש",
+          "line_range": [
+            33,
+            37
+          ]
+        }
+      },
+      {
+        "id": "task-014",
+        "type": "tasks",
+        "title": "לבדוק את בוט השירים מחוץ לסביבת Claude",
+        "summary": "בפתיחה מקומית `claude.use` אינו זמין. הקוד כבר מציג הודעת גיבוי, אבל `ask` ניגש ל־`claude` בלי בדיקת קיום לפני הקריאה. כדאי לוודא שההודעה ברורה גם כש־`claude` אינו מוגדר בכלל, ושהשירים ב־`LIB` ממשיכים לעבוד.",
+        "tags": [
+          "bot",
+          "testing",
+          "environment"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "לבדוק את בוט השירים מחוץ לסביבת Claude",
+          "line_range": [
+            39,
+            43
+          ]
+        }
+      },
+      {
+        "id": "task-015",
+        "type": "tasks",
+        "title": "להרחיב או לתעד את מגבלת הטווח בממיר",
+        "summary": "המקלדת תומכת רק ב־C3 עד D5 ובדיאזים באמצע. הממיר מסמן תווים אחרים ב־`?`. אם רוצים לנגן שירים עם אוקטבות נוספות או במולים, צריך להרחיב קודם את המקלדת והמיפוי. אם הטווח נשאר כמו שהוא, המילון יכול לציין במפורש את המגבלה.",
+        "tags": [
+          "keyboard",
+          "conversion",
+          "documentation"
+        ],
+        "level": null,
+        "observed_at": "2026-12-20",
+        "source": {
+          "tool": "grok",
+          "file": ".grok/docs/plan.md",
+          "anchor": "להרחיב או לתעד את מגבלת הטווח בממיר",
+          "line_range": [
+            45,
+            49
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[project]
+name = "md-rag"
+version = "0.1.0"
+description = "RAG over the md files that agentic coding tools write"
+requires-python = ">=3.11"
+dependencies = [
+    "gradio",
+    "llama-index-core",
+    "llama-index-embeddings-cohere",
+    "llama-index-llms-cohere",
+    "llama-index-vector-stores-pinecone",
+    "netfree-unstrict-ssl",
+    "pinecone",
+    "python-dotenv",
+]
+
+[tool.uv]
+# NLTK מסרב לפתוח קבצים שהותקנו כ-hardlinks, ולכן מתקינים עותקים רגילים
+link-mode = "copy"
