@@ -1,11 +1,5 @@
-"""חלק ראשון - הכנת הנתונים. מריצים מחדש בכל פעם שקבצי התיעוד משתנים.
+"""Load the docs, split them, embed and store them, then extract structured items."""
 
-השלבים: קריאת הקבצים -> חיתוך לקטעים -> הפיכה למספרים (embedding) -> שמירה
-ב-Pinecone. בסוף גם נבנית טבלת הפריטים של שלב ג' (extract.py).
-
-למה חותכים לקטעים? כי embedding אחד לקובץ שלם מערבב הרבה נושאים, והחיפוש יוצא
-לא מדויק. קטע קצר עם נושא אחד קל יותר להתאים לשאלה.
-"""
 from pathlib import Path
 
 from llama_index.core import SimpleDirectoryReader, StorageContext, VectorStoreIndex
@@ -15,7 +9,6 @@ import config
 from extract import extract_all
 
 
-# 1. Loading - טעינת הקבצים של כל כלי
 def load_documents():
     documents = []
     for tool, folders in config.SOURCES.items():
@@ -29,12 +22,11 @@ def load_documents():
             docs = SimpleDirectoryReader(
                 input_dir=str(path),
                 recursive=True,
-                exclude_hidden=False,  # בלי זה .claude ו-.cursor מדולגות
+                exclude_hidden=False,  # .claude and .grok are hidden folders
                 required_exts=[".md", ".mdc"],
             ).load_data()
             for doc in docs:
                 file_path = Path(doc.metadata["file_path"]).resolve()
-                # ה-metadata שנשמר עם כל chunk
                 doc.metadata = {
                     "tool": tool,
                     "file_name": file_path.name,
@@ -47,15 +39,12 @@ def load_documents():
     return documents
 
 
-# 2. Chunking - קודם לפי כותרות, ואז פיצול של קטעים ארוכים
 def split_to_nodes(documents):
     sections = MarkdownNodeParser().get_nodes_from_documents(documents)
     for node in sections:
         first_line = node.get_content().strip().splitlines()[:1]
         node.metadata["title"] = first_line[0].lstrip("# ") if first_line else ""
-    # קטע שיש בו רק כותרת לא מוסיף מידע
     sections = [n for n in sections if len(n.get_content().strip().splitlines()) > 1]
-    # chunk_overlap: סוף של קטע חוזר בתחילת הבא, כדי שמשפט לא ייחתך מההקשר שלו
     return SentenceSplitter(chunk_size=500, chunk_overlap=50)(sections)
 
 
@@ -66,8 +55,6 @@ def main():
     nodes = split_to_nodes(documents)
     print(f"נוצרו {len(nodes)} chunks")
 
-    # 3+4. Embedding ו-VectorStoreIndex
-    # search_document: כך Cohere יודע שהטקסט הוא מסמך. לשאלות משתמשים ב-search_query
     embed_model = config.get_embed_model("search_document")
 
     if config.VECTOR_STORE == "pinecone":
@@ -75,7 +62,6 @@ def main():
     else:
         save_locally(nodes, embed_model)
 
-    # שלב ג' - חילוץ נתונים מובנים
     extract_all()
 
 
@@ -91,9 +77,9 @@ def save_to_pinecone(nodes, embed_model):
 
     vector_store = config.get_vector_store()
     try:
-        vector_store.clear()  # ניקוי הגרסה הקודמת, כדי שלא יישארו כפילויות
+        vector_store.clear()
     except NotFoundError:
-        pass  # בהרצה הראשונה ה-namespace עדיין לא קיים
+        pass
 
     VectorStoreIndex(
         nodes=nodes,

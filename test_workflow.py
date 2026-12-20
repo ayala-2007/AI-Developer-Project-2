@@ -1,7 +1,5 @@
-"""בודק את כל המסלולים ב-Workflow עם רכיבים מדומים, בלי רשת ובלי מפתחות.
+"""Offline tests for every workflow path. Run: uv run python -m unittest"""
 
-הרצה: uv run python -m unittest
-"""
 import unittest
 from datetime import date
 from types import SimpleNamespace
@@ -35,8 +33,6 @@ def make_item(item_id, item_type="decisions", title="כותרת", day=20, level=
 
 
 class FakeSelector:
-    """בוחר תמיד באותו מסלול."""
-
     def __init__(self, index):
         self.index = index
 
@@ -45,8 +41,6 @@ class FakeSelector:
 
 
 class FakeRetriever:
-    """מחזיר רשימת תוצאות אחרת בכל חיפוש."""
-
     def __init__(self, *results):
         self.results = list(results)
         self.queries = []
@@ -89,8 +83,6 @@ class WorkflowTest(unittest.IsolatedAsyncioTestCase):
         return str(await flow.run(question=question))
 
     async def ask_items(self, items, query, answer, route=wf.STRUCTURED_ROUTE):
-        """שאלה כשיש טבלה. query הוא מה שה-LLM כביכול בנה, או שגיאה."""
-
         def query_program(**kwargs):
             if isinstance(query, Exception):
                 raise query
@@ -122,7 +114,7 @@ class WorkflowTest(unittest.IsolatedAsyncioTestCase):
     async def test_good_results_answer_after_one_search(self):
         result = await self.ask("שאלה", [make_node("a", 0.6), make_node("b", 0.1)])
         self.assertEqual(self.retriever.queries, ["שאלה"])
-        self.assertEqual(self.synthesizer.calls, [("שאלה", ["a"])])  # b סונן
+        self.assertEqual(self.synthesizer.calls, [("שאלה", ["a"])])
         self.assertIn("a.md", result)
         self.assertNotIn(wf.NOTE_LOW_CONFIDENCE, result)
 
@@ -133,7 +125,6 @@ class WorkflowTest(unittest.IsolatedAsyncioTestCase):
             [make_node("c", 0.7), make_node("a", 0.5)],
         )
         self.assertEqual(self.retriever.queries, ["שאלה", "ניסוח חדש"])
-        # התשובה היא לשאלה המקורית, והקטע a מופיע פעם אחת
         self.assertEqual(self.synthesizer.calls, [("שאלה", ["c", "a", "b"])])
         self.assertNotIn(wf.NOTE_LOW_CONFIDENCE, result)
 
@@ -196,7 +187,7 @@ class ItemsTest(unittest.TestCase):
         def ids(**query):
             return [item.id for item in run_query(items, ItemQuery(**query))]
 
-        self.assertEqual(ids(), ["warn-002", "rule-001", "warn-001"])  # מהחדש לישן
+        self.assertEqual(ids(), ["warn-002", "rule-001", "warn-001"])
         self.assertEqual(ids(types=["warnings"], level="high"), ["warn-001"])
         self.assertEqual(ids(keywords=["Rtl"]), ["rule-001", "warn-001"])
         self.assertEqual(ids(date_from="2026-12-15"), ["warn-002", "rule-001"])

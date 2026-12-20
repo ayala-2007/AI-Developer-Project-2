@@ -1,4 +1,5 @@
-"""ממשק הצ'אט ב-Gradio. הלוגיקה עצמה נמצאת ב-workflow.py."""
+"""Gradio chat interface."""
+
 import gradio as gr
 
 from workflow import build_workflow
@@ -10,7 +11,7 @@ def build_answer_function():
     async def answer(question, history=None):
         try:
             return str(await workflow.run(question=question))
-        except Exception as error:  # תקלת רשת, מפתח שגוי או מכסה שנגמרה
+        except Exception as error:
             print(f"שגיאה: {type(error).__name__}: {error}")
             return "משהו השתבש בדרך לתשובה. הפרטים מופיעים בטרמינל, ואפשר לנסות שוב."
 

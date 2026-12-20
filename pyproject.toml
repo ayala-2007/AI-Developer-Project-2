@@ -15,5 +15,5 @@ dependencies = [
 ]
 
 [tool.uv]
-# NLTK מסרב לפתוח קבצים שהותקנו כ-hardlinks, ולכן מתקינים עותקים רגילים
+# NLTK refuses to open hardlinked files
 link-mode = "copy"

@@ -1,4 +1,5 @@
-"""הגדרות שמשותפות ל-prepare.py ול-agent.py."""
+"""Shared settings and service connections."""
+
 import os
 from pathlib import Path
 
@@ -6,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from netfree_unstrict_ssl import unstrict_ssl  # כמו ב-Starter, עבור NetFree
+from netfree_unstrict_ssl import unstrict_ssl
 
 unstrict_ssl()
 
@@ -15,21 +16,19 @@ from llama_index.llms.cohere import Cohere
 
 PROJECT_DIR = Path(os.getenv("PROJECT_DIR", "../keyboard-piano")).resolve()
 
-# לכל כלי: התיקיות שבהן הוא שומר את קבצי התיעוד
 SOURCES = {
     "claude_code": [".claude/docs"],
     "cursor": [".cursor/notes", ".cursor/rules"],
     "grok": [".grok/docs"],
 }
 
-# local = שמירה בתיקיית storage במחשב, pinecone = שמירה ב-Pinecone
 VECTOR_STORE = os.getenv("VECTOR_STORE", "local").strip().lower()
 STORAGE_DIR = Path(__file__).parent / "storage"
 
 INDEX_NAME = "md-rag"
 NAMESPACE = "keyboard-piano"
-EMBED_MODEL = "embed-multilingual-v3.0"  # תומך בעברית
-EMBED_DIM = 1024  # מספר הממדים של המודל הזה
+EMBED_MODEL = "embed-multilingual-v3.0"
+EMBED_DIM = 1024
 LLM_MODEL = "command-a-03-2025"
 
 
@@ -41,7 +40,6 @@ def require_key(name: str) -> str:
 
 
 def get_embed_model(input_type: str) -> CohereEmbedding:
-    """search_document למסמכים, search_query לשאלות."""
     return CohereEmbedding(
         api_key=require_key("COHERE_API_KEY"),
         model_name=EMBED_MODEL,
@@ -58,7 +56,6 @@ def get_llm(temperature: float = 0.1) -> Cohere:
 
 
 def get_pinecone_index():
-    """מתחבר לאינדקס, ויוצר אותו אם הוא עדיין לא קיים."""
     from pinecone import Pinecone, ServerlessSpec
 
     pc = Pinecone(api_key=require_key("PINECONE_API_KEY"))
@@ -76,6 +73,4 @@ def get_pinecone_index():
 def get_vector_store():
     from llama_index.vector_stores.pinecone import PineconeVectorStore
 
-    return PineconeVectorStore(
-        pinecone_index=get_pinecone_index(), namespace=NAMESPACE
-    )
+    return PineconeVectorStore(pinecone_index=get_pinecone_index(), namespace=NAMESPACE)

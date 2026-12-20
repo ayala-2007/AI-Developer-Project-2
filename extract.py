@@ -1,16 +1,5 @@
-"""שלב ג' - חילוץ פריטים מובנים מקבצי התיעוד לקובץ data/items.json.
+"""Extract structured items from the docs into data/items.json."""
 
-למה צריך את זה? חיפוש סמנטי מחזיר רק 6 קטעים. כדי לענות על "תן לי את כל ההחלטות"
-צריך טבלה שבה כל ההחלטות כבר רשומות. הקובץ הזה בונה אותה, פעם אחת, מראש.
-
-הדרך: קובץ md -> סעיפים ממוספרים -> ה-LLM ממלא טופס (ExtractedItem) לכל סעיף
--> הקוד מוסיף מקור, שורות ותאריך -> JSON
-
-העיקרון: ה-LLM עושה רק את מה שדורש הבנת שפה. מה שאפשר לחשב בדיוק
-(מספרי שורות, תאריכים, ספירה) עושה הקוד, כי LLM עלול להמציא.
-
-prepare.py מפעיל את זה אוטומטית. קובץ שלא השתנה (לפי hash) לא נשלח שוב ל-LLM.
-"""
 import hashlib
 import json
 import re
@@ -23,12 +12,10 @@ import config
 from items import ID_PREFIX, ITEMS_FILE, Item, ItemType, Level, Source
 
 SCHEMA_VERSION = "1.0"
-BATCH_CHARS = 3000  # כמה טקסט לשלוח בכל קריאה, כדי שהתשובה לא תיחתך
+BATCH_CHARS = 3000
 ATTEMPTS = 3
 DATE_PATTERN = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
 
-# אילו סוגים מותרים בכל קובץ. spec.md מתאר את המערכת, ולכן לא מחלצים ממנו:
-# ה-LLM נטה להפוך תיאורים ל"החלטות". הוא עדיין זמין בחיפוש הסמנטי.
 TYPES_BY_FILE = {
     "decisions.md": ["decisions"],
     "rules.md": ["rules"],
@@ -61,9 +48,6 @@ PROMPT = """לפניך סעיפים ממוספרים מתוך הקובץ {file_n
 
 
 class ExtractedItem(BaseModel):
-    """ה"טופס" שה-LLM ממלא. LlamaIndex שולח לו את השדות ואת התיאורים שלהם,
-    ו-Pydantic בודק שהתשובה באמת מתאימה. את המקור, השורות והתאריך הקוד מוסיף."""
-
     section: int = Field(description="מספר הסעיף שממנו נלקח הפריט")
     type: ItemType
     title: str = Field(description="כותרת קצרה")
@@ -79,22 +63,16 @@ class ExtractedItems(BaseModel):
 
 
 class Section(BaseModel):
-    """יחידה אחת לחילוץ: סעיף שלם, או שורה אחת מתוך רשימה."""
-
     number: int
-    title: str  # הכותרת שמעל היחידה
-    is_intro: bool  # הטקסט שמתחת לכותרת הראשית של הקובץ
-    observed_at: date | None  # התאריך שכתוב בסעיף
+    title: str
+    is_intro: bool
+    observed_at: date | None
     text: str
     start: int
     end: int
 
 
 def split_sections(text: str, list_items: bool) -> list[Section]:
-    """מחלק לפי כותרות ושומר מספרי שורות. כותרת בתוך בלוק קוד לא נחשבת.
-
-    כש-list_items פעיל, וגם ברשימות של תיבות סימון, כל שורה ברשימה היא יחידה נפרדת.
-    """
     lines = text.splitlines()
     starts, in_code = [], False
     for index, line in enumerate(lines):
@@ -109,7 +87,7 @@ def split_sections(text: str, list_items: bool) -> list[Section]:
     for start, end in zip(starts, starts[1:] + [len(lines)]):
         while end > start and not lines[end - 1].strip():
             end -= 1
-        if end - start < 2:  # רק כותרת
+        if end - start < 2:
             continue
         bullets = [
             i
@@ -117,7 +95,6 @@ def split_sections(text: str, list_items: bool) -> list[Section]:
             if lines[i].startswith("- [" if not list_items else "- ")
         ]
         title = lines[start].lstrip("# ").strip()
-        # שורת המשך של פריט ברשימה שייכת לפריט שמעליה
         ranges = list(zip(bullets, bullets[1:] + [end])) or [(start, end)]
         for first, last in ranges:
             body = "\n".join(lines[first:last]).strip()
@@ -136,7 +113,6 @@ def split_sections(text: str, list_items: bool) -> list[Section]:
 
 
 def make_batches(sections: list[Section]) -> list[list[Section]]:
-    """מקבץ סעיפים לקבוצות, כדי לחסוך קריאות ל-LLM בלי לשלוח טקסט ארוך מדי."""
     batches, size = [[]], 0
     for section in sections:
         if batches[-1] and size + len(section.text) > BATCH_CHARS:
@@ -148,7 +124,6 @@ def make_batches(sections: list[Section]) -> list[list[Section]]:
 
 
 def find_date(text: str) -> date | None:
-    """התאריך הראשון שכתוב בטקסט בצורה 2026-12-20, או None."""
     match = DATE_PATTERN.search(text)
     try:
         return date(*map(int, match.groups())) if match else None
@@ -166,13 +141,14 @@ def extract_batch(program, file_name, allowed_types, batch) -> list[ExtractedIte
                 allowed_types=", ".join(allowed_types),
                 sections=sections,
             ).items
-        except ValueError as error:  # ה-LLM החזיר JSON לא תקין
+        except ValueError as error:
             if attempt == ATTEMPTS:
                 raise
             print(f"  פלט לא תקין, מנסים שוב ({type(error).__name__})")
         else:
-            # מסננים מספר סעיף שלא שלחנו או סוג שלא ביקשנו
-            return [i for i in found if i.section in numbers and i.type in allowed_types]
+            return [
+                i for i in found if i.section in numbers and i.type in allowed_types
+            ]
 
 
 def extract_file(program, tool, path, text) -> list[dict]:
@@ -184,7 +160,6 @@ def extract_file(program, tool, path, text) -> list[dict]:
     for batch in make_batches(sections):
         found += extract_batch(program, path.name, allowed_types, batch)
 
-    # ולידציה: סעיפים שה-LLM דילג עליהם נשלחים פעם נוספת
     def find_missing():
         done = {item.section for item in found}
         return [s for s in sections if s.number not in done and not s.is_intro]
@@ -216,7 +191,6 @@ def extract_file(program, tool, path, text) -> list[dict]:
 
 
 def load_previous() -> tuple[dict, dict]:
-    """hash ופריטים לפי קובץ, מהחילוץ הקודם."""
     if not ITEMS_FILE.is_file():
         return {}, {}
     data = json.loads(ITEMS_FILE.read_text(encoding="utf-8"))
@@ -231,7 +205,6 @@ def load_previous() -> tuple[dict, dict]:
 
 
 def extract_all():
-    # program = פרומפט + LLM + טופס. קוראים לו כמו לפונקציה ומקבלים אובייקט מוכן
     program = LLMTextCompletionProgram.from_defaults(
         output_cls=ExtractedItems,
         prompt_template_str=PROMPT,
@@ -250,7 +223,6 @@ def extract_all():
                 text = path.read_text(encoding="utf-8")
                 relative = path.relative_to(config.PROJECT_DIR).as_posix()
                 file_hash = "sha256:" + hashlib.sha256(text.encode()).hexdigest()
-                # hash הוא "טביעת אצבע" של הקובץ: אם היא זהה, הקובץ לא השתנה
                 if old_hashes.get(relative) == file_hash:
                     found, note = old_items.get(relative, []), " (ללא שינוי)"
                 else:
@@ -276,7 +248,6 @@ def save(sources, all_items):
     for item in all_items:
         group = groups[item["type"]]
         item["id"] = f"{ID_PREFIX[item['type']]}-{len(group) + 1:03d}"
-        # Item בודק שכל השדות קיימים ותקינים לפני השמירה
         group.append(Item(**item).model_dump(mode="json"))
 
     data = {
